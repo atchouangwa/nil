@@ -1,5 +1,6 @@
 import React from 'react'
 import Brand from './Brand'
+import { OPENING, BLOCKS, OPERATOR } from './disclosures'
 import { ArrowRight } from '@phosphor-icons/react'
 
 export function Header({ compact = false }) {
@@ -13,7 +14,7 @@ export function Header({ compact = false }) {
   )
 }
 
-export function Footer() {
+export function Footer({ hideLink = false }) {
   return (
     <footer className="site-footer">
       <div className="shell footer-grid">
@@ -21,8 +22,29 @@ export function Footer() {
           <Brand inverse />
           <p className="footer-copy">Build your brand beyond the game.</p>
         </div>
-        <p className="legal">NIL Deal Accelerator is an education, coaching, and implementation program. Sponsorships, income, follower growth, response rates, and timelines are not guaranteed. Athletes should verify individual NIL opportunities with their school compliance office and qualified legal or tax professionals when appropriate.</p>
+        
+      </div>
+      <div className="shell nil-disclosures">
+        <p>{OPENING}</p>
+        {BLOCKS.map(([h, t]) => <p key={h}><strong>{h.toUpperCase()}:</strong> {t}</p>)}
+        <p>{OPERATOR}</p>
+        {!hideLink && <nav aria-label="Legal"><a href="/disclosures">Disclosures</a></nav>}
+        <p className="nil-copyright">Copyright {new Date().getFullYear()} © NIL Playbook. All rights reserved.</p>
       </div>
     </footer>
+  )
+}
+
+export function DisclosuresPage() {
+  return (
+    <>
+      <Header compact />
+      <main className="shell nil-disclosures-page">
+        <a className="nil-back" href="/">← Back</a>
+        <h1>Disclosures</h1>
+        <p>These disclosures apply to every page of this site and to the NIL Deal Accelerator program.</p>
+      </main>
+      <Footer hideLink />
+    </>
   )
 }

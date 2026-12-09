@@ -164,3 +164,12 @@ button, a, summary, input, select, textarea { -webkit-tap-highlight-color: trans
   .review-card { margin-top: 30px; padding: 34px 22px; }
   .review-card h1 { font-size: 40px; }
 }
+
+.nil-disclosures { margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.14); color: #b4c1d0; font-size: 13px; line-height: 1.7; }
+.nil-disclosures p { margin: 0 0 12px; }
+.nil-disclosures strong { color: #e8eef5; font-weight: 700; }
+.nil-disclosures a { display: inline-block; padding: 10px 0; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.nil-disclosures .nil-copyright { margin-top: 12px; font-size: 12px; color: #93a4b8; }
+.nil-disclosures-page { padding: 48px 0 30px; }
+.nil-disclosures-page h1 { margin: 14px 0 10px; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; }
+.nil-back { display: inline-block; padding: 10px 0; color: inherit; }
